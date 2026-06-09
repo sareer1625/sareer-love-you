@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#ffd6e7;
+font-family:Arial;
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+max-width:400px;
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+h1{color:#ff4f8b;}
+
+button{
+margin:10px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-size:16px;
+}
+
+.yes{background:#4CAF50;color:white;}
+.no{background:#ff5a5a;color:white;}
+
+.hearts{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+color:pink;
+font-size:20px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0;}
+100%{transform:translateY(-100px);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="card" id="card">
+<h1>Aleena ❤️</h1>
+<p>Mujhe maaf kar do 🥺</p>
+
+<button class="yes" onclick="yes()">Maan Gayi ❤️</button>
+<button class="no" onclick="no()">No 😒</button>
+</div>
+
+<script>
+let msgs=[
+"Please Aleena 🥺",
+"Ek aur chance ❤️",
+"I am sorry 💔",
+"Naraz mat ho 😭"
+];
+
+let i=0;
+
+function no(){
+document.querySelector("p").innerText=msgs[i];
+i++;
+if(i>=msgs.length) i=0;
+
+document.querySelector(".yes").style.transform="scale(1.2)";
+}
+
+function yes(){
+document.getElementById("card").innerHTML=`
+<h1>Yayyy ❤️</h1>
+<p>Thank you 🥺 I love you</p>
+`;
+
+for(let i=0;i<30;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+document.querySelector(".hearts").appendChild(heart);
+}
+}
+</script>
+
+</body>
+</html>
